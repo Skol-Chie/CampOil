@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampOil | Campus cooking oil to biodiesel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader">
+  <svg viewBox="0 0 120 160" class="drop-svg" aria-hidden="true">
+    <defs><clipPath id="dropClip"><path d="M60 8 C60 8 14 66 14 104 a46 46 0 0 0 92 0 C106 66 60 8 60 8Z"/></clipPath></defs>
+    <path d="M60 8 C60 8 14 66 14 104 a46 46 0 0 0 92 0 C106 66 60 8 60 8Z" fill="#0a1a3d" stroke="#f2b400" stroke-width="3"/>
+    <g clip-path="url(#dropClip)">
+      <rect id="fuelFill" x="0" y="160" width="120" height="160" fill="#f2b400"/>
+      <path id="wave" d="M0 0 q15 -10 30 0 t30 0 t30 0 t30 0 v20 h-120z" fill="#f2b400" transform="translate(0,160)"/>
+    </g>
+  </svg>
+  <h1 class="loader-title">Camp<span>Oil</span></h1>
+  <p id="loaderText">Collecting used oil...</p>
+  <div class="bar"><i id="loaderBar"></i></div>
+</div>
+
+<header class="nav">
+  <a href="#home" class="logo">Camp<span>Oil</span></a>
+  <nav id="navLinks"></nav>
+</header>
+
+<!-- HOME -->
+<main id="home" class="page">
+  <section class="hero">
+    <div class="drops"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hero-text">
+      <h2>Your cafeteria's used oil can run the school bus.</h2>
+      <p>CampOil buys used cooking oil from campus food vendors, turns it into biodiesel, and sells it to shuttle and maintenance fleets.</p>
+      <div class="cta">
+        <a href="#auth" class="btn gold">Sign up</a>
+        <a href="#auth" class="btn ghost">Log in</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow">
+    <div><b>Vendors</b><span>Sell used oil</span></div><i>→</i>
+    <div class="mid"><b>CampOil team</b><span>Collect and refine</span></div><i>→</i>
+    <div><b>Shuttle fleet</b><span>Buy biodiesel</span></div>
+  </section>
+
+  <section class="counters">
+    <div><b data-count="oil">0</b><span>litres of oil collected</span></div>
+    <div><b data-count="fuel">0</b><span>litres of biodiesel made</span></div>
+    <div><b data-count="paid">0</b><span>paid to vendors</span></div>
+  </section>
+
+  <section class="steps">
+    <h3>How it works</h3>
+    <div class="step-row">
+      <article><span class="n">1</span><h4>Vendor requests</h4><p>Shops and cafes say how many drums are ready.</p></article>
+      <article><span class="n">2</span><h4>Team collects</h4><p>Collection teams from the halls pick up and pay.</p></article>
+      <article><span class="n">3</span><h4>Oil is refined</h4><p>Filtered, then turned into biodiesel in batches.</p></article>
+      <article><span class="n">4</span><h4>Fleet orders fuel</h4><p>Shuttle units order litres at a price below the pump.</p></article>
+    </div>
+  </section>
+</main>
+
+<!-- LOGIN / SIGN UP -->
+<main id="auth" class="page authpage">
+  <div class="auth-card">
+    <div class="tabs">
+      <button data-tab="login" class="on">Log in</button>
+      <button data-tab="signup">Sign up</button>
+    </div>
+
+    <div id="loginBox">
+      <label>Phone number <input id="lPhone" inputmode="tel" placeholder="08012345678"></label>
+      <label>PIN <input id="lPin" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits"></label>
+      <button class="btn navy full" id="loginBtn">Log in</button>
+      <p class="hint">Just looking around? Try a demo account:</p>
+      <div class="demo">
+        <button class="btn ghost-dark small" data-demo="vendor">Vendor</button>
+        <button class="btn ghost-dark small" data-demo="collector">Collection team</button>
+        <button class="btn ghost-dark small" data-demo="fleet">Shuttle fleet</button>
+      </div>
+    </div>
+
+    <div id="signupBox" hidden>
+      <p class="hint">I am a...</p>
+      <div class="rolepick">
+        <button data-role="vendor" class="on">Vendor<small>I sell used oil</small></button>
+        <button data-role="collector">Collection team<small>I collect and refine</small></button>
+        <button data-role="fleet">Shuttle fleet<small>I buy biodiesel</small></button>
+      </div>
+      <label>Your name <input id="sName" placeholder="Full name"></label>
+      <label>Phone number <input id="sPhone" inputmode="tel" placeholder="08012345678"></label>
+      <label>Choose a 4-digit PIN <input id="sPin" type="password" inputmode="numeric" maxlength="4"></label>
+      <div id="roleFields"></div>
+      <button class="btn gold full" id="signupBtn">Create account</button>
+    </div>
+  </div>
+</main>
+
+<!-- VENDOR -->
+<main id="vendor" class="page">
+  <div class="banner vendor-bg"><h2>Vendor portal</h2><p id="vendorName"></p></div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><span>Oil supplied</span><b id="vSupplied">0 L</b></div>
+      <div class="stat"><span>Waiting to be paid</span><b id="vPending">₦0</b></div>
+      <div class="stat"><span>Total earned</span><b id="vEarned">₦0</b></div>
+    </div>
+    <div class="panel">
+      <h3>Request a pickup</h3>
+      <div class="form-grid">
+        <label>Container
+          <select id="size"><option value="25">25L jerrycan</option><option value="50" selected>50L drum</option><option value="100">100L drum</option></select>
+        </label>
+        <label>How many? <input type="number" id="qty" min="1" value="1"></label>
+        <label>Where exactly? <input id="note" placeholder="e.g. behind the shop"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="filtered"> The oil is filtered and has no food bits</label>
+      <p class="payout">You will earn about <b id="estimate">₦0</b></p>
+      <button class="btn navy" id="requestBtn">Request pickup</button>
+    </div>
+    <div class="panel">
+      <h3>Your pickups</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>Litres</th><th>Status</th><th>Amount</th></tr></thead>
+        <tbody id="vendorRows"></tbody>
+      </table></div>
+    </div>
+  </div>
+</main>
+
+<!-- COLLECTION TEAM -->
+<main id="collect" class="page">
+  <div class="banner admin-bg"><h2>Collection team</h2><p id="collectName"></p></div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><span>Waiting for pickup</span><b id="aWaiting">0 L</b></div>
+      <div class="stat"><span>Biodiesel in stock</span><b id="aStock">0 L</b></div>
+      <div class="stat"><span>Fleet orders to handle</span><b id="aOpen">0</b></div>
+    </div>
+    <div class="panel"><h3>Pickup queue</h3><div id="queue" class="zones"></div></div>
+    <div class="panel"><h3>Vendor payments</h3><div id="payouts"></div></div>
+    <div class="panel">
+      <div class="row-between"><h3>Refining batches</h3>
+        <span class="newb"><input type="number" id="batchL" min="1" placeholder="Litres of oil"><button class="btn gold small" id="newBatch">New batch</button></span></div>
+      <p class="hint" id="oilReady"></p>
+      <div id="batches" class="batches"></div>
+    </div>
+    <div class="panel"><h3>Shuttle fleet orders</h3><div id="orderQueue"></div></div>
+    <div class="panel settings">
+      <h3>Prices (₦ per litre)</h3>
+      <label>Paid to vendors <input type="number" id="rate"></label>
+      <label>Our biodiesel price <input type="number" id="fuel"></label>
+      <label>Pump diesel price <input type="number" id="pump"></label>
+      <button class="btn ghost-dark small" id="resetBtn">Reset demo data</button>
+    </div>
+  </div>
+</main>
+
+<!-- SHUTTLE FLEET -->
+<main id="fleet" class="page">
+  <div class="banner vendor-bg"><h2>Fleet portal</h2><p id="fleetName"></p></div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><span>Biodiesel available</span><b id="fStock">0 L</b></div>
+      <div class="stat"><span>Our price vs pump</span><b id="fPrice">₦0</b></div>
+      <div class="stat"><span>You have saved</span><b id="fSaved">₦0</b></div>
+    </div>
+    <div class="panel">
+      <h3>Order biodiesel</h3>
+      <div class="form-grid">
+        <label>Litres needed <input type="number" id="oLit" min="1" value="40"></label>
+        <label>Vehicle <input id="oVeh" list="vehicles" placeholder="e.g. Shuttle Bus 01"></label>
+        <label>Deliver to <select id="oWhere"><option>Campus A</option><option>Campus B</option></select></label>
+      </div>
+      <datalist id="vehicles"><option value="Shuttle Bus 01"><option value="Shuttle Bus 02"><option value="Maintenance Van 01"><option value="Maintenance Truck"></datalist>
+      <p class="payout" id="oCost"></p>
+      <button class="btn navy" id="orderBtn">Place order</button>
+      <p class="hint">Biodiesel works in diesel engines only, not petrol ones.</p>
+    </div>
+    <div class="panel">
+      <h3>Your orders</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>Vehicle</th><th>Litres</th><th>Cost</th><th>Status</th></tr></thead>
+        <tbody id="orderRows"></tbody>
+      </table></div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="foot-top">
+    <div class="logo">Camp<span>Oil</span></div>
+    <div class="foot-contact">
+      <p>Turning campus waste into campus fuel.</p>
+      <a href="https://chat.whatsapp.com/DIEpEpW0rfiLQCYsyCEom4">Contact us</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>&copy; 2026 CampOil. Built by <b>Group 36</b>.</span>
+    <span>All rights reserved.</span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
